@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Question</title>
+  {% load static %}
+
+  <!-- Internal CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background: #007bff;
+      padding: 12px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    hr {
+      margin: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      background: #fff;
+      margin: 40px auto;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 4px;
+      color: #444;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    input[type="submit"] {
+      background: #dc3545;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background: #c82333;
+    }
+
+    input[value="View Questions"] {
+      background: #17a2b8;
+    }
+
+    input[value="View Questions"]:hover {
+      background: #138496;
+    }
+
+    span {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #d9534f;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="/examapp/giveaddquestion/">Add Question</a>
+    <a href="/examapp/giveviewquestion/">View Question</a>
+    <a href="/examapp/giveupdatequestion/">Update Question</a>
+    <a href="/examapp/givedeletequestion/">Delete Question</a>
+    <a href="/examapp/givemeshowallquestion/">Show All Questions</a>
+   
+  </nav>
+
+  <div class="container">
+    <h2>Delete Question</h2>
+    <form>
+      <label>Qno:</label>
+      <input type="number" name="qno" placeholder="Enter Question number" value="{{qdata.qno}}" required>
+
+      <label>Qtext:</label>
+      <input type="text" name="qtext" placeholder="Enter Question text" value="{{qdata.qtext}}">
+
+      <label>Option 1:</label>
+      <input type="text" name="op1" placeholder="Enter option 1" value="{{qdata.op1}}">
+
+      <label>Option 2:</label>
+      <input type="text" name="op2" placeholder="Enter option 2" value="{{qdata.op2}}">
+
+      <label>Option 3:</label>
+      <input type="text" name="op3" placeholder="Enter option 3" value="{{qdata.op3}}">
+
+      <label>Option 4:</label>
+      <input type="text" name="op4" placeholder="Enter option 4" value="{{qdata.op4}}">
+
+      <label>Subject:</label>
+      <input type="text" name="subject" placeholder="Enter subject" value="{{qdata.subject}}" required>
+
+      <label>Answer:</label>
+      <input type="text" name="answer" placeholder="Enter answer" value="{{qdata.ans}}">
+
+      <div class="btn-group">
+        <input type="submit" value="View Questions" formaction="/examapp/viewquestiondelete/">
+        <input type="submit" value="Delete Questions" formaction="/examapp/deletequestion/">
+      </div>
+    </form>
+    <span>{{message}}</span>
+  </div>
+</body>
+
+</html>

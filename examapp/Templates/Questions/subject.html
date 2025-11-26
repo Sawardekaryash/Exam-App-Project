@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Test</title>
+  {% load static %}
+
+  <!-- Internal CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #007bff;
+      color: white;
+      padding: 12px;
+      text-align: right;
+      font-weight: bold;
+    }
+
+    hr {
+      margin: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    input[type="submit"] {
+      background: #28a745;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    {{request.session.username}}
+  </header>
+  <hr>
+
+  <div class="container">
+    <h2>Start Your Test</h2>
+    <form>
+      <label for="subject">Select Subject:</label>
+      <select name="subject" id="subject" required>
+        <option value="">-- Choose a subject --</option>
+        <option value="python">Python</option>
+        <option value="math">Math</option>
+      </select>
+
+      <input type="submit" value="Start Test" formaction="/examapp/starttest/">
+    </form>
+  </div>
+</body>
+</html>

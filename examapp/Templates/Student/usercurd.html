@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Operations</title>
+  {% load static %}
+
+  <!-- Internal CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background-color: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+
+    a {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+      margin-right: 15px;
+      transition: color 0.3s;
+    }
+
+    a:hover {
+      color: #0056b3;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #ccc;
+      margin: 20px 0;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input[type="text"],
+    input[type="tel"] {
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .form-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    input[type="submit"] {
+      padding: 12px 18px;
+      font-size: 15px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      color: white;
+      background-color: #007bff;
+      transition: background 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    span {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Student Operations</h2>
+    <div class="links">
+      <a href="/examapp/givemeragister/">Add User</a>
+      <a href="#">Show User</a>
+      <a href="#">Update User</a>
+      <a href="#">Delete User</a>
+      <a href="/examapp/showalluser/">Show All User</a>
+    </div>
+
+    <hr>
+
+    <form>
+      <input type="text" name="username" placeholder="Enter your username" value="{{udata.username}}">
+      <input type="text" name="password" placeholder="Enter your password" value="{{udata.password}}">
+      <input type="tel" name="mobno" placeholder="Enter your mobile number" value="{{udata.mobno}}">
+
+      <div class="form-buttons">
+        <input type="submit" value="Add User" formaction="/examapp/adduser/">
+        <input type="submit" value="Show User" formaction="/examapp/showuser/">
+        <input type="submit" value="Update User" formaction="/examapp/updateuser/">
+        <input type="submit" value="Delete User" formaction="/examapp/deleteuser/">
+        <input type="submit" value="Show All User" formaction="/examapp/showalluser/">
+      </div>
+    </form>
+
+    <span>{{message}}</span>
+  </div>
+</body>
+
+</html>

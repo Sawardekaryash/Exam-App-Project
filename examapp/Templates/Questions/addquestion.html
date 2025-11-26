@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Question</title>
+  {% load static %}
+
+  <!-- Internal CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background: #007bff;
+      padding: 12px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    hr {
+      margin: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      background: #fff;
+      margin: 40px auto;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    input[type="submit"] {
+      background: #28a745;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background: #218838;
+    }
+
+    span {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #d9534f;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="/examapp/giveaddquestion/">Add Question</a>
+    <a href="/examapp/giveviewquestion/">View Question</a>
+    <a href="/examapp/giveupdatequestion/">Update Question</a>
+    <a href="/examapp/givedeletequestion/">Delete Question</a>
+    <a href="/examapp/givemeshowallquestion/">Show All Questions</a>
+  </nav>
+
+  <div class="container">
+    <h2>Add Question</h2>
+    <form>
+      <input type="number" name="qno" placeholder="Enter Question Number" />
+      <input type="text" name="qtext" placeholder="Enter Question Text" />
+      <input type="text" name="op1" placeholder="Enter Option 1" />
+      <input type="text" name="op2" placeholder="Enter Option 2" />
+      <input type="text" name="op3" placeholder="Enter Option 3" />
+      <input type="text" name="op4" placeholder="Enter Option 4" />
+      <input type="text" name="subject" placeholder="Enter Subject" />
+      <input type="text" name="answer" placeholder="Enter Answer" />
+
+      <input type="submit" value="Add Questions" formaction="/examapp/addquestion/" />
+    </form>
+
+    <span>{{message}}</span>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Question</title>
+
+  <!-- Internal CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .exam-container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: flex-end;
+      font-weight: bold;
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      display: block;
+      text-align: center;
+      font-weight: bold;
+      color: #28a745;
+      margin-bottom: 15px;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+
+    .progress-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .progress-text {
+      font-weight: bold;
+      color: #555;
+    }
+
+    .question-box input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      background-color: #f9f9f9;
+    }
+
+    .options label {
+      display: block;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 15px;
+    }
+
+    .options input[type="radio"] {
+      margin-right: 10px;
+    }
+
+    .options label:hover {
+      background-color: #e9f0ff;
+    }
+
+    .nav-buttons {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .nav-buttons input[type="submit"] {
+      padding: 12px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s;
+      color: white;
+    }
+
+    .nav-buttons input[value="⏮ Previous"] {
+      background-color: #6c757d;
+    }
+
+    .nav-buttons input[value="⏮ Previous"]:hover {
+      background-color: #5a6268;
+    }
+
+    .nav-buttons input[value="⏭ Next"] {
+      background-color: #007bff;
+    }
+
+    .nav-buttons input[value="⏭ Next"]:hover {
+      background-color: #0056b3;
+    }
+
+    .nav-buttons input.end-btn {
+      background-color: #dc3545;
+    }
+
+    .nav-buttons input.end-btn:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="exam-container">
+    <header>
+      <div class="header-top">
+        <span class="username">👤 {{request.session.username}}</span>
+      </div>
+      <hr>
+      <span class="message">{{message}}</span>
+
+      <!-- Progress bar -->
+      <div class="progress-container">
+        <span class="progress-text">
+          Question {{question.qno}}
+        </span>
+        <!-- Optional progress bar can be added here -->
+      </div>
+    </header>
+
+    <main>
+      <form>
+        <input type="hidden" name="qno" value="{{question.qno}}">
+        <input type="hidden" name="answer" value="{{question.ans}}">
+        <input type="hidden" name="subject" value="{{question.subject}}">
+
+        <div class="question-box">
+          <input type="text" name="qtext" value="{{question.qtext}}" readonly>
+
+          <div class="options">
+            <label>
+              <input type="radio" name="op" value="{{question.op1}}"> {{question.op1}}
+            </label>
+            <label>
+              <input type="radio" name="op" value="{{question.op2}}"> {{question.op2}}
+            </label>
+            <label>
+              <input type="radio" name="op" value="{{question.op3}}"> {{question.op3}}
+            </label>
+            <label>
+              <input type="radio" name="op" value="{{question.op4}}"> {{question.op4}}
+            </label>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <input type="submit" value="⏮ Previous" formaction="/examapp/previousquestion/">
+          <input type="submit" value="⏭ Next" formaction="/examapp/nextquestion/">
+          <input type="submit" id="endExamBtn" value="⏹ End Exam" formaction="/examapp/endexam/" class="end-btn">
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+
+</html>
